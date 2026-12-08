@@ -16,9 +16,9 @@ use rustls::{ServerConfig, ServerConnection};
 /// key-exchange groups, accepts one connection, completes the handshake,
 /// then exits. Returns the port it's listening on.
 fn spawn_test_server(kx_groups: Vec<&'static dyn rustls::crypto::SupportedKxGroup>) -> u16 {
-    let CertifiedKey { cert, key_pair } =
+    let CertifiedKey { cert, signing_key } =
         generate_simple_self_signed(vec!["localhost".to_string()]).expect("self-signed cert");
-    let key_der = PrivatePkcs8KeyDer::from(key_pair.serialize_der());
+    let key_der = PrivatePkcs8KeyDer::from(signing_key.serialize_der());
 
     let provider = rustls::crypto::CryptoProvider {
         kx_groups,
