@@ -46,11 +46,11 @@ jobs:
       - uses: EmbarkStudios/cargo-deny-action@v2
 
   msrv:
-    name: MSRV (rustc 1.88.0, ubuntu-latest)
+    name: MSRV (rustc 1.89.0, ubuntu-latest)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@1.88.0
+      - uses: dtolnay/rust-toolchain@1.89.0
       - uses: Swatinem/rust-cache@v2
       - run: cargo build --workspace --all-targets --locked
       - run: cargo test --workspace --locked
