@@ -51,7 +51,7 @@ impl Handler for ScanHandler {
     /// Accepts any host key -- see this module's doc comment for why.
     async fn check_server_key(
         &mut self,
-        _server_public_key: &ssh_key::PublicKey,
+        _server_public_key: &russh::keys::PublicKeyOrCertificate,
     ) -> Result<bool, Self::Error> {
         Ok(true)
     }
