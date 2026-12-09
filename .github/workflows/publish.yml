@@ -26,8 +26,9 @@ jobs:
     runs-on: ubuntu-latest
     # CARGO_REGISTRY_TOKEN currently lives in the github-pages environment
     # (the repository-level secret is still the older token), so target that
-    # environment. The environment's branch policy allows main; releases are
-    # dispatched from main for that reason. See RELEASING.md.
+    # environment. Its branch policy allows main and v* tags, so releases can
+    # be triggered by pushing a vX.Y.Z tag or dispatched from main. See
+    # RELEASING.md.
     environment: github-pages
     env:
       CARGO_TERM_COLOR: always

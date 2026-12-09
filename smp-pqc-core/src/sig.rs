@@ -25,7 +25,7 @@ use ml_dsa::{
     Verifier as MlDsaVerifier,
 };
 use serde::{Deserialize, Serialize};
-use slh_dsa::signature::{Keypair, RandomizedSigner, Verifier as SlhDsaVerifier};
+use slh_dsa::signature::RandomizedSigner;
 use slh_dsa::{
     Sha2_128f, Sha2_128s, Sha2_192f, Sha2_192s, Sha2_256f, Sha2_256s, Shake128f, Shake128s,
     Shake192f, Shake192s, Shake256f, Shake256s,
@@ -148,7 +148,7 @@ macro_rules! ml_dsa_roundtrip {
 
 macro_rules! slh_dsa_roundtrip {
     ($ty:ty) => {{
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let sk = slh_dsa::SigningKey::<$ty>::new(&mut rng);
         let vk = sk.verifying_key();
         let sig = sk.sign_with_rng(&mut rng, MESSAGE);
@@ -333,7 +333,7 @@ mod tests {
     /// `decode`.
     #[test]
     fn slh_dsa_shake_128f_corrupted_signature_bytes_are_rejected() {
-        let mut rng = rand::thread_rng();
+        let mut rng = rand::rng();
         let sk = slh_dsa::SigningKey::<Shake128f>::new(&mut rng);
         let vk = sk.verifying_key();
         let sig = sk.sign_with_rng(&mut rng, MESSAGE);

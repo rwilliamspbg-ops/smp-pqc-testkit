@@ -13,8 +13,8 @@
 
 use criterion::{criterion_group, criterion_main, BenchmarkId, Criterion};
 use ml_dsa::{Generate, Keypair, MlDsa44, MlDsa65, MlDsa87, Signer, Verifier};
-use rand::thread_rng;
-use slh_dsa::signature::{Keypair as SlhKeypair, RandomizedSigner, Verifier as SlhVerifier};
+use rand::rng;
+use slh_dsa::signature::RandomizedSigner;
 use slh_dsa::{
     Sha2_128f, Sha2_128s, Sha2_192f, Sha2_192s, Sha2_256f, Sha2_256s, Shake128f, Shake128s,
     Shake192f, Shake192s, Shake256f, Shake256s,
@@ -46,16 +46,16 @@ macro_rules! bench_slh_dsa {
         $group.sample_size($sample_size);
 
         $group.bench_function(BenchmarkId::new("keygen", $name), |b| {
-            b.iter(|| slh_dsa::SigningKey::<$ty>::new(&mut thread_rng()));
+            b.iter(|| slh_dsa::SigningKey::<$ty>::new(&mut rng()));
         });
 
-        let sk = slh_dsa::SigningKey::<$ty>::new(&mut thread_rng());
+        let sk = slh_dsa::SigningKey::<$ty>::new(&mut rng());
         $group.bench_function(BenchmarkId::new("sign", $name), |b| {
-            b.iter(|| sk.sign_with_rng(&mut thread_rng(), MESSAGE));
+            b.iter(|| sk.sign_with_rng(&mut rng(), MESSAGE));
         });
 
         let vk = sk.verifying_key();
-        let sig = sk.sign_with_rng(&mut thread_rng(), MESSAGE);
+        let sig = sk.sign_with_rng(&mut rng(), MESSAGE);
         $group.bench_function(BenchmarkId::new("verify", $name), |b| {
             b.iter(|| vk.verify(MESSAGE, &sig));
         });

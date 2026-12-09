@@ -58,7 +58,7 @@ See [SECURITY.md](SECURITY.md) for our security vulnerability reporting process.
 
 ## Status
 
-1.0.1, stable API. What actually works today:
+1.0.2, stable API. What actually works today:
 
 - `smp-pqc-core`: safe wrappers over [`ml-kem`](https://crates.io/crates/ml-kem),
   [`ml-dsa`](https://crates.io/crates/ml-dsa), and [`slh-dsa`](https://crates.io/crates/slh-dsa)
