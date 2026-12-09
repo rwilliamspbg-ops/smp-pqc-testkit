@@ -59,7 +59,7 @@ Pre-1.0, actively developed. What actually works today:
     self-signed certificate. Tested against a local rustls server (no
     external network dependency in CI) and manually verified against real
     production infrastructure.
-  - `scan ssh` uses `russh` 0.62's native `mlkem768x25519-sha256` hybrid KEX
+  - `scan ssh` uses `russh` 0.66.1's native `mlkem768x25519-sha256` hybrid KEX
     support (matching OpenSSH 9.x+). Does not verify host identity (accepts
     any host key — there's no CA equivalent for SSH the way there is for
     TLS); manually verified against `github.com`'s real SSH endpoint

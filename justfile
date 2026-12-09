@@ -38,10 +38,10 @@ coverage:
     cargo llvm-cov -p smp-pqc-cli --bins --tests --locked --summary-only
 
 # Build+test against this workspace's pinned MSRV (see rust-version in
-# Cargo.toml). Requires `rustup toolchain install 1.88.0` first.
+# Cargo.toml). Requires `rustup toolchain install 1.89.0` first.
 msrv:
-    cargo +1.88.0 build --workspace --all-targets --locked
-    cargo +1.88.0 test --workspace --locked
+    cargo +1.89.0 build --workspace --all-targets --locked
+    cargo +1.89.0 test --workspace --locked
 
 # cargo-fuzz needs a nightly toolchain + libFuzzer/ASan -- Linux-only in
 # practice, not runnable on this project's Windows dev machine (see

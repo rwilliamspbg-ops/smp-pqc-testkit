@@ -3,6 +3,53 @@
 All notable changes to this project are documented here. Format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.1] - 2026-12-09
+
+Patch release: dependency upgrades across the RustCrypto, TLS/SSH, and async
+ecosystem, plus cleanup of now-stale deny/tooling configuration. No public
+API changes; the full workspace test suite passes on the new dependency
+versions.
+
+### Changed
+
+- Bumped `[workspace.package].version` to `1.0.1` (every crate inherits it)
+  and the matching path-dependency pins in `smp-pqc-cli/Cargo.toml` to
+  `1.0.1`.
+- **RustCrypto**: `ml-dsa` 0.1.1 → 0.1.2 and `ml-kem` 0.3.2 → 0.3.7 in
+  `smp-pqc-core`/`smp-pqc-bench`; `proptest` 1.11.0 → 1.12.0.
+- **Networking**: `russh` 0.65.0 → 0.66.1 and `ssh-key` 0.7.0-rc.11 →
+  0.7.0-rc.13 in `smp-pqc-network` (including its dev-dependency);
+  `rustls` 0.23.43 → 0.23.48, `rcgen` 0.14 → 0.14.12, and `tokio`
+  1.53.1 → 1.54.1.
+- **Serialization / inventory**: `toml` 1.1 → 1.2.3 and `uuid` 1.24.0 →
+  1.29.3 in `smp-pqc-cli`/`smp-pqc-inventory`.
+- **Lockfile refresh**: transitive dependencies updated within their existing
+  semver requirements, including `rsa` 0.10.0-rc.18 → 0.10.0,
+  `pkcs1` 0.8.0-rc.4 → 0.8.0 and `spki` 0.8.0 → 0.8.1,
+  `sha2` 0.11.1 → 0.11.3, `zerocopy` 0.8.55 → 0.8.66,
+  `zeroize` 1.9.1 → 1.9.2, `serde` 1.0.229 → 1.0.230, and the
+  `ssh-key` 0.7.0-rc.13 chain (`ssh-cipher`/`ssh-encoding` 0.4.0-rc).
+- **Deliberately not bumped**: `slh-dsa` 0.1.0 and the `signature
+  =2.3.0-pre.4` pin. `slh-dsa` 0.2.0 moves to the signature 3 / digest 0.11
+  / sha2 0.11 ecosystem -- a coordinated RustCrypto major migration, not a
+  patch bump. (`ssh-key` 0.7.0 final is also published, but `russh` 0.66.1
+  pins `=0.7.0-rc.13`, so switching would duplicate `ssh-key` in the graph.)
+  The pin rationale is documented in `smp-pqc-core/Cargo.toml`.
+- **cargo-deny**: removed three stale ignore entries that the dependency bump
+  made unmatchable (`RUSTSEC-2023-0071` via rsa 0.10.0, the chrono advisory
+  now that russh 0.66 dropped chrono, and `RUSTSEC-2026-0620` now that
+  curve25519-dalek resolved to 5.1.0 outside the affected range).
+  `cargo deny check` is warning-free.
+
+### Fixed
+
+- Corrected stale `russh` 0.62 references in the root README,
+  `.github/README.md`, `smp-pqc-network/README.md`, and
+  `docs/threat-model.md` to 0.66.1.
+- Corrected stale MSRV references (`1.88.0` → `1.89.0`) in the root
+  `Cargo.toml` comment and the `justfile` `msrv` recipe, which now match
+  `[workspace.package].rust-version`.
+
 ## [1.0.0] - 2026-07-31
 
 First stable release. No breaking API changes from 0.2.0 -- this release is

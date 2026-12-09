@@ -5,7 +5,7 @@ support.
 
 - `scan::scan_tls` / `scan::scan_tls_insecure` — TLS 1.3, via rustls 0.23's
   native ML-KEM/hybrid support (the `aws-lc-rs` crypto provider).
-- `ssh::scan_ssh` — SSH transport handshake, via `russh` 0.62's native
+- `ssh::scan_ssh` — SSH transport handshake, via `russh` 0.66.1's native
   `mlkem768x25519-sha256` hybrid KEX support.
 
 Both report the *actually negotiated* algorithm, not just what was
