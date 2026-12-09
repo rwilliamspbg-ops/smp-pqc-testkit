@@ -55,7 +55,7 @@ const MESSAGE: &[u8] = b"smp-pqc-testkit constant-time SLH-DSA signing test";
 
 fn slh_dsa_sha2_128f_sign_randomizer_timing(runner: &mut CtRunner, rng: &mut BenchRng) {
     // One fixed keypair for the whole run.
-    let mut rng_keypair = rand::thread_rng();
+    let mut rng_keypair = rand::rng();
     let sk = SigningKey::<Sha2_128f>::new(&mut rng_keypair);
 
     let mut inputs = Vec::with_capacity(SAMPLES_PER_RUN);

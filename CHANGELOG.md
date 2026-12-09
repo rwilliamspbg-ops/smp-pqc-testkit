@@ -3,6 +3,39 @@
 All notable changes to this project are documented here. Format loosely
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.2] - 2026-12-09
+
+Patch release: completes the RustCrypto signature-3 migration, removes the
+stale `slh-dsa` 0.1 / `signature` 2.x pin and unused dependencies, and lets
+tag-triggered releases publish directly. No public API changes; the full
+workspace test suite passes.
+
+### Changed
+
+- **RustCrypto**: `rand` 0.8.8 → 0.10.5 and `slh-dsa` 0.1.0 → 0.2.0 in
+  `smp-pqc-core`/`smp-pqc-bench`. `slh-dsa` 0.2.0 moves to the signature 3 /
+  digest 0.11 / sha2 0.11 / rand_core 0.10 stack that `ml-dsa` 0.1.2 already
+  used, so the two Dependabot PRs (#61 rand, #62 slh-dsa) are now coordinated
+  and landed together instead of as incompatible halves.
+- Removed the `signature = "=2.3.0-pre.4"` pin and the direct `signature`,
+  `rand_core`, and `thiserror` dependencies from `smp-pqc-core` (the signature
+  traits are re-exported by `slh-dsa`, `thiserror` was unused, and `rand_core`
+  is pulled transitively by `rand` 0.10).
+- **Code**: `rand::thread_rng()` → `rand::rng()` in
+  `smp-pqc-core/src/sig.rs`, `examples/dudect_slh_dsa_sign.rs`, and the
+  `smp-pqc-bench` signature benchmark; dropped obsolete `slh-dsa` signature
+  imports (`Keypair`, `Verifier`) that 0.2.0 no longer needs.
+
+### Fixed
+
+- The `github-pages` environment now allows `v*` tag refs, so tag-triggered
+  releases publish without a `workflow_dispatch` from main. The publish
+  workflow's comment documents this. (The repository-level
+  `CARGO_REGISTRY_TOKEN` is still the older token; the environment secret is
+  the current one.)
+- Dependabot PRs #61 and #62 are superseded by this release's dependency
+  update.
+
 ## [1.0.1] - 2026-12-09
 
 Patch release: dependency upgrades across the RustCrypto, TLS/SSH, and async
