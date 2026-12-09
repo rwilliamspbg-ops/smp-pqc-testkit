@@ -58,7 +58,7 @@ See [SECURITY.md](SECURITY.md) for our security vulnerability reporting process.
 
 ## Status
 
-1.0.0, stable API. What actually works today:
+1.0.1, stable API. What actually works today:
 
 - `smp-pqc-core`: safe wrappers over [`ml-kem`](https://crates.io/crates/ml-kem),
   [`ml-dsa`](https://crates.io/crates/ml-dsa), and [`slh-dsa`](https://crates.io/crates/slh-dsa)
@@ -108,7 +108,7 @@ See [SECURITY.md](SECURITY.md) for our security vulnerability reporting process.
     self-signed certificate. Tested against a local rustls server (no
     external network dependency in CI) and manually verified against real
     production infrastructure.
-  - `scan ssh` uses `russh` 0.62's native `mlkem768x25519-sha256` hybrid KEX
+  - `scan ssh` uses `russh` 0.66.1's native `mlkem768x25519-sha256` hybrid KEX
     support (matching OpenSSH 9.x+). Does not verify host identity (accepts
     any host key — there's no CA equivalent for SSH the way there is for
     TLS); manually verified against `github.com`'s real SSH endpoint

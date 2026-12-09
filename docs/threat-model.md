@@ -60,7 +60,7 @@
   crate (not `tpm2-rs`, which does not appear to exist under that name — this
   was corrected from an earlier draft of the plan) is the maintained Rust TSS
   binding to evaluate here.
-- **SSH PQC scanning** (`scan ssh`) is implemented. `russh` 0.62.4's
+- **SSH PQC scanning** (`scan ssh`) is implemented. `russh` 0.66.1's
   `Handler::kex_done` callback exposes the negotiated `Names` (including
   `names.kex`) directly — the earlier note in this doc about the
   negotiated-algorithm value possibly not being exposed on the public API

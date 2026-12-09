@@ -17,32 +17,13 @@ ignore = [
     # clap 2), so there's nothing to bump to.
     { id = "RUSTSEC-2021-0139", reason = "dev-only via dudect-bencher -> clap 2.34.0 -> ansi_term; not part of any published crate's dependency graph" },
     { id = "RUSTSEC-2024-0375", reason = "dev-only via dudect-bencher -> clap 2.34.0 -> atty; not part of any published crate's dependency graph" },
-    # rsa (Marvin Attack timing side-channel): pulled in transitively via
-    # smp-pqc-network's *non-dev* dependency on russh/ssh-key (SSH RSA host
-    # key + signature support). No safe upgrade is available upstream yet
-    # (see the advisory). smp-pqc-network's `scan ssh` is a client that
-    # never holds or exercises its own RSA private key -- it only verifies
-    # signatures the server presents with the server's public key, so the
-    # exploitable path (private-key timing during decrypt/sign) isn't
-    # reachable through this crate's own use of russh. Documented in
-    # docs/threat-model.md's "Supply-chain / dependency advisories"
-    # section; revisit when RustCrypto/RSA ships a constant-time fix.
-    { id = "RUSTSEC-2023-0071", reason = "transitive via russh/ssh-key SSH host-key support; scan-ssh is a client, never exercises its own RSA private key -- see docs/threat-model.md" },
-
-    # curve25519-dalek AVX-512 scalar-multiplication bug (RUSTSEC-2026-0620).
-    # No fixed version exists (the advisory covers 1.1.0-5.0.0 inclusive). It
-    # only affects the AVX-512 backend, enabled solely via
-    # --cfg curve25519_dalek_backend="avx512" or -C target-cpu=native on an
-    # AVX-512 host; this workspace never sets either and uses the default
-    # serial/simd backends, and x25519-dalek (the actual KEM used here) is
-    # unaffected. Revisit if a fixed release ships.
-    { id = "RUSTSEC-2026-0620", reason = "AVX-512 backend only; workspace never enables it and no fix exists (advisory covers all 1.1.0-5.0.0); default backends unaffected" },
-    # chrono is unmaintained (RUSTSEC-2026-0543), pulled in transitively by
-    # russh-util. It is not used directly by this workspace and there is no
-    # upgrade path (0.4.45 is latest); russh has no alternate time dependency
-    # in its tree. Revisit if russh replaces chrono.
-    { id = "RUSTSEC-2026-0543", reason = "unmaintained but not vulnerable; transitive via russh-util, no upgrade path (0.4.45 latest), not used directly by this workspace" },
-]
+    # rsa (Marvin Attack timing side-channel), chrono (unmaintained), and
+    # curve25519-dalek's AVX-512 advisory were all removed in the 1.0.1
+    # dependency bump: rsa moved to the fixed 0.10.0 line, russh 0.66 dropped
+    # chrono from its tree, and curve25519-dalek resolved to 5.1.0 (outside
+    # the advisory's affected range). They are no longer matched, so the
+    # ignore entries would only be noise.
+    ]
 
 [licenses]
 allow = [

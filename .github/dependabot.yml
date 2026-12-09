@@ -89,8 +89,9 @@ updates:
     ignore:
       - dependency-name: "signature"
         versions: [">= 3.0.0"]
-        # Pinned to 2.3.0-pre.4 due to slh-dsa 0.1.0 incompatibility
-        # Track: https://github.com/RustCrypto/ML-DSA/issues/...
+        # Pinned to 2.3.0-pre.4: slh-dsa 0.1.0 breaks against 2.3.0-pre.5+,
+        # and slh-dsa 0.2.0 would require the signature 3 / digest 0.11
+        # ecosystem -- a coordinated migration, not a routine bump.
     # Commit message format
     commit-message:
       prefix: "chore(deps): "
