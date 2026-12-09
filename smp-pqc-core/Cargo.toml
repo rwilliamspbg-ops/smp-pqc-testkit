@@ -24,7 +24,7 @@ serde.workspace = true
 # line until that migration is done deliberately.
 serde_json.workspace = true
 signature = "=2.3.0-pre.4"
-slh-dsa = "0.1.0"
+slh-dsa = "0.2.0"
 thiserror.workspace = true
 x25519-dalek = { version = "3.0.0", features = ["getrandom", "static_secrets"] }
 
