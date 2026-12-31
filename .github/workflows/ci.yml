@@ -12,10 +12,19 @@ jobs:
   build-test:
     name: build + test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    # Bound a wedged runner/test instead of occupying the job for hours:
+    # the ubuntu-latest (26.04) x86_64 legs hung twice with no log output,
+    # while the identical command passed on ubuntu-24.04-arm and windows.
+    # 45m: under load the same job took 29m, so 30m would false-fail.
+    # 60m: the windows leg has run 30-40m under load (SLH-DSA/FAEST suites
+    # are genuinely slow on Windows), while still bounding a real wedge.
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        # Pinned: ubuntu-latest moved to 26.04 in Nov 2026 and those long
+        # test legs hung there. 24.04 is the image the green arm job uses.
+        os: [ubuntu-24.04, windows-latest]
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -48,6 +57,9 @@ jobs:
   msrv:
     name: MSRV (rustc 1.89.0, ubuntu-latest)
     runs-on: ubuntu-latest
+    # Same full test suite as build-test; cap it so a wedge can't park the
+    # job for the default 6h. Observed ~28m under load, hence 45m.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.89.0
@@ -56,8 +68,13 @@ jobs:
       - run: cargo test --workspace --locked
 
   coverage:
-    name: code coverage (ubuntu-latest)
-    runs-on: ubuntu-latest
+    name: code coverage (ubuntu-24.04-arm)
+    runs-on: ubuntu-24.04-arm
+    # llvm-cov rebuilds the workspace with instrumentation; the x86_64 legs
+    # (ubuntu-latest/26.04 and ubuntu-24.04) sat on the first step for 30m+
+    # with no log output, while build+test is fast and green on arm. 45m
+    # bounds a wedged runner instead of leaving the job open for hours.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
